@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F.I.B.U. Rheine GmbH</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #001f3f;
+            color: white;
+            font-size: 22px;
+        }
+
+        h2 {
+            font-size: 38px;
+            margin-bottom: 20px;
+            color: #cce4ff;
+        }
+
+        h1 {
+            font-size: 52px;
+            margin: 0;
+            color: #ffffff;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        .section {
+            padding: 120px 10% 80px;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 30, 70, 0.95);
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 0 15px rgba(0,0,0,0.4);
+        }
+
+        .logo {
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* --- HAMBURGER --- */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+
+        .hamburger span {
+            width: 32px;
+            height: 3px;
+            background: white;
+            transition: 0.4s;
+        }
+
+        /* --- MOBILE MENU --- */
+        @media (max-width: 980px) {
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 70%;
+                background: rgba(0, 30, 70, 0.98);
+                flex-direction: column;
+                padding-top: 120px;
+                text-align: center;
+                gap: 40px;
+                transition: 0.4s ease;
+            }
+
+            .nav-links a {
+                font-size: 26px;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            /* Burger animation */
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translateY(10px);
+            }
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translateY(-10px);
+            }
+        }
+
+        /* --- HERO --- */
+        .hero {
+            height: 100vh;
+            background: url('https://via.placeholder.com/1920x1080') center/cover no-repeat;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 50, 0.7);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            max-width: 900px;
+        }
+
+        .icon {
+            font-size: 55px;
+            color: #99ccff;
+            margin-bottom: 15px;
+        }
+
+        /* FLEX */
+        .flex {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .flex img {
+            width: 45%;
+            border-radius: 10px;
+        }
+
+        /* GRID BLOCKS */
+        .services-block, .advantages-block, .process-block {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        /* CONTACT */
+        .contact {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact img {
+            width: 50%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">F.I.B.U. Rheine GmbH</div>
+
+    <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+        <i class="fas fa-building icon"></i>
+        <h1>F.I.B.U. Rheine GmbH</h1>
+        <p style="font-size: 26px; margin-top: 20px;">
+            Wir unterstützen Unternehmen mit professionellem Business-Consulting, zuverlässigem Office-Management 
+            und individuell abgestimmten administrativen Lösungen. Unser Ziel ist es, Geschäftsprozesse zu 
+            vereinfachen, Effizienz zu steigern und nachhaltige Ergebnisse zu schaffen.
+        </p>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+    <h2><i class="fas fa-users icon"></i> Wer wir wirklich sind — Ein Blick hinter die Kulissen</h2>
+
+    <div class="flex">
+        <div>
+            <p>
+                Die F.I.B.U. Rheine GmbH begleitet Unternehmen bei der Optimierung ihrer organisatorischen und 
+                administrativen Abläufe. Wir analysieren Arbeitsprozesse, identifizieren Schwachstellen und 
+                entwickeln maßgeschneiderte Lösungen für einen reibungslosen Büroalltag. Unser Team arbeitet eng 
+                mit Geschäftsführern, Teams und externen Partnern zusammen, um nachhaltige Strukturen aufzubauen. 
+                Dabei legen wir großen Wert auf Transparenz, Zuverlässigkeit und eine moderne, digitale 
+                Arbeitsweise. Unsere Mission ist es, Unternehmen messbar zu entlasten und langfristig zu stärken.
+            </p>
+        </div>
+
+        <img src="https://via.placeholder.com/700x500" alt="Über uns">
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+    <h2><i class="fas fa-briefcase icon"></i> Was wir für Ihr Unternehmen tun können</h2>
+
+    <div class="services-block">
+        <div>
+            <i class="fas fa-chart-line icon"></i>
+            <h3>Business-Consulting</h3>
+            <p>
+                Wir analysieren bestehende Prozesse, optimieren interne Abläufe und entwickeln individuelle 
+                Strategien für mehr Effizienz im Geschäftsalltag.
+            </p>
+        </div>
+
+        <div>
+            <i class="fas fa-folder-open icon"></i>
+            <h3>Büro- und Office-Management</h3>
+            <p>
+                Wir übernehmen zentrale Büroaufgaben, damit Sie mehr Zeit für Ihr Kerngeschäft haben.
+            </p>
+        </div>
+
+        <div>
+            <i class="fas fa-tasks icon"></i>
+            <h3>Administrative Zusatzleistungen</h3>
+            <p>
+                Ob Korrespondenz, Datenpflege oder Sonderprojekte — wir sorgen für Struktur und Klarheit im Alltag.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section id="advantages" class="section">
+    <h2><i class="fas fa-star icon"></i> Warum Unternehmen uns vertrauen</h2>
+
+    <div class="advantages-block">
+        <div>
+            <i class="fas fa-lightbulb icon"></i>
+            <h3>Individuelle Lösungswege</h3>
+            <p>
+                Wir entwickeln maßgeschneiderte Lösungen ohne Standardvorlagen.
+            </p>
+        </div>
+
+        <div>
+            <i class="fas fa-shield-alt icon"></i>
+            <h3>Zuverlässigkeit</h3>
+            <p>
+                Wir arbeiten transparent, termintreu und professionell.
+            </p>
+        </div>
+
+        <div>
+            <i class="fas fa-clock icon"></i>
+            <h3>Messbare Entlastung</h3>
+            <p>
+                Durch unsere Unterstützung gewinnen Sie wertvolle Zeit für Ihr Kerngeschäft.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="section">
+    <h2><i class="fas fa-route icon"></i> So läuft unsere Zusammenarbeit ab</h2>
+
+    <div class="process-block">
+        <div>
+            <i class="fas fa-comments icon"></i>
+            <h3>1. Analyse & Erstgespräch</h3>
+            <p>
+                Wir definieren Ziele und analysieren Ihre aktuellen Geschäftsprozesse.
+            </p>
+        </div>
+
+        <div>
+            <i class="fas fa-cogs icon"></i>
+            <h3>2. Entwicklung der Lösung</h3>
+            <p>
+                Wir erarbeiten ein individuelles Konzept mit klaren Maßnahmen.
+            </p>
+        </div>
+
+        <div>
+            <i class="fas fa-check-circle icon"></i>
+            <h3>3. Umsetzung & Betreuung</h3>
+            <p>
+                Wir setzen alles zuverlässig um und begleiten Sie langfristig.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact section">
+    <div style="width: 50%;">
+        <h2><i class="fas fa-envelope icon"></i> Kontaktieren Sie uns — Wir sind für Sie da</h2>
+        <p>
+            Schreiben Sie uns jederzeit per E-Mail. Wir antworten schnell, persönlich und kompetent.  
+            Nutzen Sie die Chance, Ihre Geschäftsabläufe zu verbessern — wir stehen Ihnen gerne zur Seite.
+        </p>
+
+        <p><b>E-Mail:</b> info@fiburheine.biz</p>
+        <p><b>Adresse:</b> Staufenstr. 73b, 48429 Rheine</p>
+    </div>
+
+    <img src="https://via.placeholder.com/800x900" alt="Kontakt">
+</section>
+
+<!-- SCRIPT -->
+<script>
+function toggleMenu() {
+    const nav = document.getElementById("navLinks");
+    const burger = document.querySelector(".hamburger");
+
+    nav.classList.toggle("active");
+    burger.classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
